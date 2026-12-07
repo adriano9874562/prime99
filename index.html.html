@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblio Red | Plataforma Universitaria de Lectura y Sedes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER / BARRA DE NAVEGACIÓN SUPERIOR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio Biblio Red">
+        <span class="brand-icon" aria-hidden="true">BR</span>
+        <div class="brand-text">
+          <strong>biblio red</strong>
+          <small>Red Universitaria de Bibliotecas</small>
+        </div>
+      </a>
+
+      <!-- Botón Hamburguesa (Solo Mobile) -->
+      <button
+        id="hamburgerBtn"
+        class="hamburger"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
+
+      <!-- Navegación Principal Horizontal (Desktop) / Desplegable (Mobile) -->
+      <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-section="sec1">1. Búsqueda y Préstamos</button>
+        <button class="nav-link" data-section="sec2">2. Sedes y Viajes</button>
+        <button class="nav-link" data-section="sec3">3. Contenido e Imagen</button>
+        <button class="nav-link" data-section="sec4">4. Comunidad y Perfil</button>
+      </nav>
+
+      <div class="user-pill" title="Sesión activa: Juan (Estudiante Universitario)">
+        <span class="avatar">JU</span>
+        <span class="user-name">Hola, Juan</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="inicio" class="container app-shell">
+    <!-- Barra de Contexto Rápido -->
+    <section class="welcome-banner" aria-label="Resumen rápido">
+      <div>
+        <h1>Organiza tu investigación sin perder tiempo</h1>
+        <p>Consulta sedes en tiempo real, lee en tus trayectos y comparte recursos académicos con tus compañeros.</p>
+      </div>
+      <div class="quick-stats">
+        <div class="stat-chip">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Sedes activas</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Préstamos leídos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYOUT MAESTRO HCI: MENÚ VERTICAL + CONTENIDO CON SUBMENÚ HORIZONTAL -->
+    <div class="workspace-grid">
+      <!-- MENÚ VERTICAL LATERAL (Secciones Principales) -->
+      <aside class="vertical-menu" aria-label="Secciones de Biblio Red">
+        <p class="menu-heading">MÓDULOS DE SISTEMA</p>
+        <button class="v-tab active" data-section="sec1">
+          <span class="v-icon">🔍</span>
+          <span>
+            <strong>Búsqueda y Préstamos</strong>
+            <small>Catálogo, historial e interés</small>
+          </span>
+        </button>
+
+        <button class="v-tab" data-section="sec2">
+          <span class="v-icon">📍</span>
+          <span>
+            <strong>Sedes y Mientras Viajas</strong>
+            <small>Disponibilidad y lectura móvil</small>
+          </span>
+        </button>
+
+        <button class="v-tab" data-section="sec3">
+          <span class="v-icon">🖼️</span>
+          <span>
+            <strong>Contenido y Búsqueda Visual</strong>
+            <small>Por edades y escaneo PNG</small>
+          </span>
+        </button>
+
+        <button class="v-tab" data-section="sec4">
+          <span class="v-icon">🎓</span>
+          <span>
+            <strong>Mi Perfil y Comunidad</strong>
+            <small>Carné digital y compartir</small>
+          </span>
+        </button>
+      </aside>
+
+      <!-- ÁREA DERECHA: MENÚ HORIZONTAL + DESCRIPCIÓN / PANELES -->
+      <section class="content-area" aria-live="polite">
+        <!-- =========================================================
+             SECCIÓN 1: BÚSQUEDA POR PALABRAS CLAVE Y PRÉSTAMOS HECHOS
+             ========================================================= -->
+        <div id="sec1" class="section-panel active">
+          <div class="horizontal-subnav" role="tablist" aria-label="Opciones de Búsqueda y Préstamos">
+            <button class="h-tab active" data-sub="sec1-sub1">Búsqueda por Palabras Clave</button>
+            <button class="h-tab" data-sub="sec1-sub2">Préstamos Hechos y Recomendados</button>
+          </div>
+
+          <!-- Subsección 1.1: Búsqueda convencional + Búsquedas recientes al lado + Libros leídos e intereses -->
+          <div id="sec1-sub1" class="sub-panel active">
+            <div class="split-2col">
+              <!-- Columna Izquierda: Buscador Convencional y Recientes -->
+              <div class="card">
+                <h2>Buscador Académico</h2>
+                <p class="muted">Escribe tema, título, autor o código ISBN para ubicar ejemplares.</p>
+
+                <form id="keywordSearchForm" class="search-box">
+                  <input
+                    type="text"
+                    id="keywordInput"
+                    placeholder="Ej. Arquitectura de información, Vargas Llosa, UX..."
+                    required
+                  />
+                  <button type="submit" class="btn btn-primary">Buscar</button>
+                </form>
+
+                <div class="recent-searches">
+                  <h3>Búsquedas recientes</h3>
+                  <div id="recentTags" class="tag-list">
+                    <button type="button" class="tag-btn">Interacción Humano-Computador</button>
+                    <button type="button" class="tag-btn">Literatura Latinoamericana</button>
+                    <button type="button" class="tag-btn">Metodología de la Investigación</button>
+                    <button type="button" class="tag-btn">Diseño Centrado en el Usuario</button>
+                  </div>
+                </div>
+
+                <div id="searchResultsBox" class="results-box">
+                  <p class="result-hint">Mostrando resultados destacados del catálogo universitario:</p>
+                  <ul id="catalogList" class="clean-list">
+                    <li>
+                      <strong>No me hagas pensar (Steve Krug)</strong>
+                      <span>Disponible en San Isidro y Surco · Código UX-104</span>
+                    </li>
+                    <li>
+                      <strong>Travesuras de la niña mala (Mario Vargas Llosa)</strong>
+                      <span>Disponible en Villa, Surco y formato Digital · Código LIT-209</span>
+                    </li>
+                    <li>
+                      <strong>Diseño de Interfaces y Usabilidad (Jakob Nielsen)</strong>
+                      <span>Disponible en San Miguel · Código HCI-312</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Columna Derecha: Libros que leyó y Lo que podría interesarle -->
+              <div class="stack-col">
+                <div class="card">
+                  <div class="card-header-flex">
+                    <h2>Libros que leíste</h2>
+                    <span class="badge badge-success">Historial verificado</span>
+                  </div>
+                  <ul class="book-mini-list">
+                    <li>
+                      <div>
+                        <strong>La ciudad y los perros</strong>
+                        <small>Mario Vargas Llosa · Devuelto el 18 Nov</small>
+                      </div>
+                      <span class="rating">★ 4.9</span>
+                    </li>
+                    <li>
+                      <div>
+                        <strong>El diseño de los objetos cotidianos</strong>
+                        <small>Don Norman · Devuelto el 02 Nov</small>
+                      </div>
+                      <span class="rating">★ 4.8</span>
+                    </li>
+                    <li>
+                      <div>
+                        <strong>Fundamentos de Bases de Datos</strong>
+                        <small>Silberschatz · Devuelto el 14 Oct</small>
+                      </div>
+                      <span class="rating">★ 4.5</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="card highlight-card">
+                  <div class="card-header-flex">
+                    <h2>Podría interesarte</h2>
+                    <span class="badge badge-info">Según tus búsquedas</span>
+                  </div>
+                  <p class="muted">Basado en tu interés en <em>Literatura Peruana</em> y <em>UX Design</em>:</p>
+                  <div class="rec-item">
+                    <strong>Travesuras de la niña mala</strong>
+                    <p>Novela recomendada por estudiantes de tu facultad. Disponible para lectura inmediata.</p>
+                    <button type="button" class="btn btn-outline btn-sm jump-to-book">Ver en Mientras Viajas →</button>
+                  </div>
+                  <div class="rec-item">
+                    <strong>About Face: The Essentials of Interaction Design</strong>
+                    <p>Ideal para tu proyecto final de EB1. 3 copias libres en San Isidro.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsección 1.2: Préstamos hechos detallados -->
+          <div id="sec1-sub2" class="sub-panel">
+            <div class="card">
+              <h2>Registro Completo de Préstamos Hechos</h2>
+              <p class="muted">Consulta tus préstamos físicos y digitales realizados durante el ciclo universitario.</p>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Título del Libro</th>
+                      <th>Sede / Modalidad</th>
+                      <th>Fecha Préstamo</th>
+                      <th>Estado</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>La ciudad y los perros</strong></td>
+                      <td>Sede San Isidro</td>
+                      <td>04/11/2026</td>
+                      <td><span class="badge badge-success">Devuelto</span></td>
+                      <td><button class="btn btn-sm btn-outline share-trigger" data-title="La ciudad y los perros">Compartir</button></td>
+                    </tr>
+                    <tr>
+                      <td><strong>El diseño de los objetos cotidianos</strong></td>
+                      <td>Sede Surco</td>
+                      <td>20/10/2026</td>
+                      <td><span class="badge badge-success">Devuelto</span></td>
+                      <td><button class="btn btn-sm btn-outline share-trigger" data-title="El diseño de los objetos cotidianos">Compartir</button></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Ingeniería de Usabilidad</strong></td>
+                      <td>Sede San Miguel</td>
+                      <td>01/12/2026</td>
+                      <td><span class="badge badge-warning">En curso (Vence 15/12)</span></td>
+                      <td><button class="btn btn-sm btn-outline share-trigger" data-title="Ingeniería de Usabilidad">Compartir</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             SECCIÓN 2: SEDES Y MIENTRAS VIAJAS
+             ========================================================= -->
+        <div id="sec2" class="section-panel">
+          <div class="horizontal-subnav" role="tablist" aria-label="Opciones de Sedes y Viajes">
+            <button class="h-tab active" data-sub="sec2-sub1">Sedes y Disponibilidad</button>
+            <button class="h-tab" data-sub="sec2-sub2">Mientras Viajas</button>
+          </div>
+
+          <!-- Subsección 2.1: 4 Sedes (Villa, Surco, San Isidro, San Miguel) + Detalle y Calendario -->
+          <div id="sec2-sub1" class="sub-panel active">
+            <div class="split-sidebar-layout">
+              <!-- Lista de las 4 Sedes -->
+              <div class="card">
+                <h2>Selecciona una Sede</h2>
+                <p class="muted">Verifica aforo y fechas disponibles antes de trasladarte.</p>
+                <div class="sede-list" role="group" aria-label="Sedes disponibles">
+                  <button type="button" class="sede-btn active" data-sede="villa">
+                    <strong>Sede Villa</strong>
+                    <span>Av. Alameda Sur · Chorrillos</span>
+                  </button>
+                  <button type="button" class="sede-btn" data-sede="surco">
+                    <strong>Sede Surco</strong>
+                    <span>Av. Primavera 2390 · Surco</span>
+                  </button>
+                  <button type="button" class="sede-btn" data-sede="san-isidro">
+                    <strong>Sede San Isidro</strong>
+                    <span>Av. Salaverry 2475 · San Isidro</span>
+                  </button>
+                  <button type="button" class="sede-btn" data-sede="san-miguel">
+                    <strong>Sede San Miguel</strong>
+                    <span>Av. La Marina 2810 · San Miguel</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panel Derecho: Sede Seleccionada, Estado y Calendario -->
+              <div class="card">
+                <div class="sede-header">
+                  <div>
+                    <span class="eyebrow">SEDE SELECCIONADA</span>
+                    <h2 id="sedeTitle">Sede Villa</h2>
+                    <p id="sedeAddress" class="muted">Av. Alameda Sur, Chorrillos · Salas de estudio grupales e individuales</p>
+                  </div>
+                  <span id="sedeStatusBadge" class="badge badge-success">● Disponible (Aforo 42%)</span>
+                </div>
+
+                <div class="sede-metrics">
+                  <div class="metric-box">
+                    <small>Horario hoy</small>
+                    <strong id="sedeHours">07:30 AM – 10:00 PM</strong>
+                  </div>
+                  <div class="metric-box">
+                    <small>Cubículos libres</small>
+                    <strong id="sedeCubicles">14 de 24 disponibles</strong>
+                  </div>
+                </div>
+
+                <!-- Calendario Visual de Fechas Disponibles y Ocupadas -->
+                <div class="calendar-wrapper">
+                  <div class="calendar-top">
+                    <h3>Calendario de Reservas — Diciembre 2026</h3>
+                    <div class="legend">
+                      <span><i class="dot dot-free"></i> Disponible</span>
+                      <span><i class="dot dot-busy"></i> Ocupada</span>
+                    </div>
+                  </div>
+                  <div id="calendarGrid" class="calendar-grid" aria-label="Calendario de fechas disponibles y ocupadas">
+                    <!-- Se renderiza dinámicamente según la sede elegida -->
+                  </div>
+                  <p id="calendarNote" class="calendar-note">Haz clic en una fecha disponible para reservar tu mesa de estudio.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsección 2.2: Mientras Viajas (Leer nueva lectura / Mis lecturas + Travesuras de la niña mala) -->
+          <div id="sec2-sub2" class="sub-panel">
+            <div class="split-sidebar-layout">
+              <!-- Columna Izquierda: 2 Opciones -->
+              <div class="card">
+                <h2>Modo Mientras Viajas</h2>
+                <p class="muted">Lecturas optimizadas para transporte público sin consumir muchos datos.</p>
+                <div class="travel-menu">
+                  <button type="button" class="travel-opt active" data-travel="nueva">
+                    📖 Leer nueva lectura
+                  </button>
+                  <button type="button" class="travel-opt" data-travel="mis">
+                    🔖 Mis lecturas guardadas
+                  </button>
+                </div>
+              </div>
+
+              <!-- Columna Derecha: Muestra Lecturas Nuevas (Travesuras de la niña mala) o Mis Lecturas -->
+              <div class="card">
+                <div id="travelNuevaView">
+                  <span class="eyebrow">LECTURA NUEVA DESTACADA</span>
+                  <div class="book-showcase">
+                    <!-- Portada ilustrada CSS (sin dependencias externas) -->
+                    <div class="book-cover-art" role="img" aria-label="Portada de Travesuras de la niña mala">
+                      <span class="cover-editorial">BIBLIO RED EDICIÓN</span>
+                      <h3>TRAVESURAS DE LA NIÑA MALA</h3>
+                      <p>Mario Vargas Llosa</p>
+                    </div>
+
+                    <div class="book-details">
+                      <h2>Travesuras de la niña mala</h2>
+                      <p class="author-line"><strong>Autor:</strong> Mario Vargas Llosa</p>
+                      <div class="rating-row">
+                        <span class="stars" aria-label="Calificación 4.9 de 5 estrellas">★★★★★</span>
+                        <strong>4.9 / 5.0</strong>
+                        <span class="muted">(328 reseñas universitarias)</span>
+                      </div>
+                      <p class="book-synopsis">
+                        Una historia apasionante que recorre Lima, París, Londres, Tokio y Madrid a través de los encuentros y desencuentros de Ricardo Somocurcio y su enigmático amor juvenil. Ideal para leer por capítulos cortos durante tus viajes diarios.
+                      </p>
+                      <div class="action-row">
+                        <button type="button" id="startReadingBtn" class="btn btn-primary">Comenzar lectura rápida</button>
+                        <button type="button" class="btn btn-outline share-trigger" data-title="Travesuras de la niña mala - Mario Vargas Llosa">
+                          Compartir con amigos
+                        </button>
+                      </div>
+                      <div id="readerPreview" class="reader-box hidden">
+                        <strong>Capítulo 1 · El verano de Miraflores (Vista previa):</strong>
+                        <p>"Corría el verano de 1950 y en el barrio de Miraflores todos hablaban del mambo de Pérez Prado..."</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="travelMisView" class="hidden">
+                  <span class="eyebrow">TUS LECTURAS EN CURSO</span>
+                  <h2>Mis Lecturas Descargadas</h2>
+                  <div class="saved-reading-item">
+                    <div>
+                      <strong>Travesuras de la niña mala — Mario Vargas Llosa</strong>
+                      <p class="muted">Progreso: Capítulo 3 de 7 (42%) · Disponible sin conexión</p>
+                    </div>
+                    <span class="badge badge-info">★ 4.9</span>
+                  </div>
+                  <div class="saved-reading-item">
+                    <div>
+                      <strong>El Principito — Antoine de Saint-Exupéry</strong>
+                      <p class="muted">Progreso: 100% Completado · Lectura ligera</p>
+                    </div>
+                    <span class="badge badge-success">★ 5.0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             SECCIÓN 3: CONTENIDO Y BÚSQUEDA POR IMAGEN
+             ========================================================= -->
+        <div id="sec3" class="section-panel">
+          <div class="horizontal-subnav" role="tablist" aria-label="Opciones de Contenido y Búsqueda por Imagen">
+            <button class="h-tab active" data-sub="sec3-sub1">Contenido por Edades</button>
+            <button class="h-tab" data-sub="sec3-sub2">Búsqueda por Imagen (PNG)</button>
+          </div>
+
+          <!-- Subsección 3.1: Cuadro izquierdo con opción elegida (Contenido) + Horarios + Compartir | Derecha: Secciones por edad -->
+          <div id="sec3-sub1" class="sub-panel active">
+            <div class="split-sidebar-layout">
+              <!-- Cuadro Izquierdo Contextual (tal como indica la arquitectura) -->
+              <aside class="context-box card">
+                <div class="active-option-banner">
+                  <small>OPCIÓN ACTIVA DEL MENÚ</small>
+                  <strong id="ctxOptionTitle">Contenido</strong>
+                </div>
+
+                <div class="ctx-block">
+                  <h3>🕒 Horarios Disponibles</h3>
+                  <ul class="mini-schedule">
+                    <li><span>Lun – Vie:</span> <strong>07:30 – 22:00</strong></li>
+                    <li><span>Sábados:</span> <strong>08:00 – 18:00</strong></li>
+                    <li><span>Préstamo Digital:</span> <strong>24/7</strong></li>
+                  </ul>
+                </div>
+
+                <div class="ctx-block">
+                  <h3>🔗 Compartir Contenido</h3>
+                  <p class="muted">Envía esta colección directamente a tu grupo de estudio.</p>
+                  <button type="button" id="copyCollectionBtn" class="btn btn-primary btn-block">
+                    Copiar enlace para amigos
+                  </button>
+                  <small id="copyFeedback" class="feedback-text" aria-live="polite"></small>
+                </div>
+              </aside>
+
+              <!-- Panel Derecho: Contenido separado por 4 secciones de edad -->
+              <div class="card">
+                <h2>Catálogo Clasificado por Público</h2>
+                <p class="muted">Selecciona una categoría etaria para explorar material organizado y compartible.</p>
+
+                <div class="age-grid">
+                  <article class="age-card">
+                    <span class="age-tag">0 – 11 años</span>
+                    <h3>Niños</h3>
+                    <p>Cuentos ilustrados, enciclopedias visuales y fomento de lectura inicial.</p>
+                    <small>1,240 títulos disponibles</small>
+                  </article>
+
+                  <article class="age-card">
+                    <span class="age-tag">12 – 17 años</span>
+                    <h3>Adolescentes</h3>
+                    <p>Novela juvenil, divulgación científica, cómics históricos y preparación preuniversitaria.</p>
+                    <small>1,890 títulos disponibles</small>
+                  </article>
+
+                  <article class="age-card featured-age">
+                    <span class="age-tag">18 – 59 años · Tu perfil</span>
+                    <h3>Adultos</h3>
+                    <p>Bibliografía universitaria, papers indexados, tesis, ingeniería, diseño y literatura contemporánea.</p>
+                    <small>5,420 títulos disponibles</small>
+                  </article>
+
+                  <article class="age-card">
+                    <span class="age-tag">60+ años</span>
+                    <h3>Adultos Mayores</h3>
+                    <p>Ediciones de letra grande, audiolibros narrados, historia cultural y talleres de memoria.</p>
+                    <small>960 títulos disponibles</small>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subsección 3.2: Búsqueda por Imagen (.PNG obligatorio) + Historial de búsquedas -->
+          <div id="sec3-sub2" class="sub-panel">
+            <div class="split-2col">
+              <!-- Cargador de Imagen PNG -->
+              <div class="card">
+                <h2>Búsqueda por Imagen</h2>
+                <p class="muted">Sube la captura de una portada, diagrama o página en formato <strong>.PNG</strong> para ubicar el libro exacto.</p>
+
+                <label for="pngUploadInput" class="upload-dropzone">
+                  <span class="upload-icon">📷</span>
+                  <strong>Seleccionar archivo en formato PNG</strong>
+                  <small>Solo se aceptan imágenes .png (máx. 5 MB)</small>
+                  <input type="file" id="pngUploadInput" accept=".png,image/png" />
+                </label>
+
+                <p id="uploadStatus" class="upload-status" role="status"></p>
+
+                <div id="imageMatchResult" class="match-card hidden">
+                  <span class="badge badge-success">Coincidencia encontrada (98%)</span>
+                  <h3 id="matchedBookTitle">Arquitectura de Información para la Web</h3>
+                  <p id="matchedBookLoc" class="muted">Ubicación: Sede San Isidro · Estante B-14</p>
+                </div>
+              </div>
+
+              <!-- Historial de Búsquedas por Imagen -->
+              <div class="card">
+                <h2>Historial de Búsquedas Visuales</h2>
+                <p class="muted">Imágenes PNG escaneadas anteriormente por Juan:</p>
+                <ul id="imageHistoryList" class="clean-list">
+                  <li>
+                    <strong>portada_nina_mala.png</strong>
+                    <span>Resultado: Travesuras de la niña mala · Hace 2 días</span>
+                  </li>
+                  <li>
+                    <strong>esquema_hci_heurisiticas.png</strong>
+                    <span>Resultado: Usabilidad y Diseño Web · Hace 5 días</span>
+                  </li>
+                  <li>
+                    <strong>capitulo4_estadistica.png</strong>
+                    <span>Resultado: Estadística Aplicada a Ingeniería · Hace 1 semana</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             SECCIÓN 4: MI PERFIL Y COMUNIDAD UNIVERSITARIA
+             ========================================================= -->
+        <div id="sec4" class="section-panel">
+          <div class="horizontal-subnav" role="tablist" aria-label="Opciones de Perfil y Comunidad">
+            <button class="h-tab active" data-sub="sec4-sub1">Carné Digital y Datos</button>
+            <button class="h-tab" data-sub="sec4-sub2">Red de Amigos y Grupos</button>
+          </div>
+
+          <div id="sec4-sub1" class="sub-panel active">
+            <div class="split-2col">
+              <div class="card id-card-student">
+                <span class="eyebrow">CREDENCIAL UNIVERSITARIA ACTIVA</span>
+                <h2>Juan Pérez Mendoza</h2>
+                <p>Código: <strong>U202314890</strong> · Ingeniería de Sistemas / UX</p>
+                <div class="id-meta">
+                  <div>
+                    <small>Sede habitual</small>
+                    <strong>San Isidro / Surco</strong>
+                  </div>
+                  <div>
+                    <small>Estado de cuenta</small>
+                    <strong>Sin multas pendientes</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2>Preferencias de Accesibilidad</h2>
+                <p class="muted">Configura cómo recibes alertas de libros disponibles y reservas de sala.</p>
+                <ul class="clean-list">
+                  <li>
+                    <strong>Notificaciones de disponibilidad en sedes</strong>
+                    <span>Activado · Alerta 30 min antes de tu reserva</span>
+                  </li>
+                  <li>
+                    <strong>Modo ahorro de datos en "Mientras viajas"</strong>
+                    <span>Activado · Descarga automática de capítulos por Wi-Fi</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div id="sec4-sub2" class="sub-panel">
+            <div class="card">
+              <h2>Compartir Bibliografía con Compañeros</h2>
+              <p class="muted">Envía listas de lectura o disponibilidad de cubículos a tus amigos de facultad.</p>
+              <div class="friends-grid">
+                <div class="friend-card">
+                  <strong>Camila Torres</strong>
+                  <span>Grupo: Proyecto Final EB1</span>
+                  <button type="button" class="btn btn-sm btn-outline share-trigger" data-title="Lista de Investigación EB1">
+                    Enviar bibliografía
+                  </button>
+                </div>
+                <div class="friend-card">
+                  <strong>Diego Ramírez</strong>
+                  <span>Grupo: Taller de Usabilidad</span>
+                  <button type="button" class="btn btn-sm btn-outline share-trigger" data-title="Reserva Cubículo Sede Surco">
+                    Compartir sede
+                  </button>
+                </div>
+                <div class="friend-card">
+                  <strong>Valeria Quispe</strong>
+                  <span>Club de Lectura Universitario</span>
+                  <button type="button" class="btn btn-sm btn-outline share-trigger" data-title="Travesuras de la niña mala">
+                    Recomendar libro
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) PARA FEEDBACK INMEDIATO -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- FOOTER PROFESIONAL -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-icon">BR</span>
+          <strong>biblio red</strong>
+        </div>
+        <p class="footer-desc">
+          Plataforma universitaria diseñada para simplificar la búsqueda académica, visualizar la disponibilidad de sedes en tiempo real y fomentar la lectura compartida.
+        </p>
+      </div>
+
+      <div>
+        <h4>Enlaces Rápidos</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio" data-footer-nav="sec1">Búsqueda por Palabras Clave</a></li>
+          <li><a href="#inicio" data-footer-nav="sec2">Sedes (Villa, Surco, San Isidro, San Miguel)</a></li>
+          <li><a href="#inicio" data-footer-nav="sec2">Modo Mientras Viajas</a></li>
+          <li><a href="#inicio" data-footer-nav="sec3">Búsqueda por Imagen PNG</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contacto y Soporte</h4>
+        <ul class="footer-contact">
+          <li>Correo: soporte@bibliored.edu.pe</li>
+          <li>Mesa de ayuda: (01) 610-4500 Anexo 220</li>
+          <li>Atención en línea: Lunes a Sábado, 07:30 – 22:00</li>
+          <li>Lima, Perú</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Biblio Red · Prototipo Funcional Fase 2 (EB1) — Diseño Centrado en el Usuario.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LÓGICA INTERACTIVA DEL PROTOTIPO (SIN LIBRERÍAS EXTERNAS) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const mainNav = document.getElementById("mainNav");
+      const topNavLinks = document.querySelectorAll(".nav-link");
+      const verticalTabs = document.querySelectorAll(".v-tab");
+      const sectionPanels = document.querySelectorAll(".section-panel");
+      const toast = document.getElementById("toast");
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3200);
+      }
+
+      // 1. Menú Hamburguesa Mobile
+      hamburgerBtn.addEventListener("click", () => {
+        const isOpen = main
